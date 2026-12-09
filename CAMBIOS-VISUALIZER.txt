@@ -1,0 +1,27 @@
+CAMBIOS REALIZADOS - Visualizer avanzado
+========================================
+
+Fecha: 2026-12-09
+
+Archivos modificados:
+- styles.css  → Nuevo visualizer con animaciones CSS avanzadas
+- app.js      → Limpieza de estilos al detener el visualizer
+
+Qué se mejoró:
+1. Colores del visualizer: degradado rosa → púrpura → violeta (estilo de la imagen de referencia)
+2. Animación CSS avanzada (keyframes con varios picos) usando transform: scaleY
+   - Más fluida y con mejor rendimiento (GPU)
+   - Stagger individual por barra para efecto de onda natural
+3. Glow sutil (box-shadow) cuando está reproduciendo
+4. Compatibilidad dual:
+   - Modo simulado (.playing:not(.real)) → animación CSS pura
+   - Modo real (.real + Web Audio) → el JS sigue controlando la altura
+5. Respeta prefers-reduced-motion
+6. Altura del visualizer aumentada (72px) para más presencia
+
+Notas:
+- No se tocó la estructura HTML ni la lista de emisoras.
+- El dial dorado y el resto de la interfaz se mantienen igual.
+- Si quieres el rediseño completo al estilo "La Oveja Negra FM" 
+  (pantalla full player + barra de redes sociales), dímelo y lo hacemos 
+  en una siguiente iteración.

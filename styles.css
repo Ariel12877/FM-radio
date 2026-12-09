@@ -342,40 +342,88 @@ body {
   text-shadow: 0 0 12px rgba(0,229,255,0.4);
 }
 
+/* ========== VISUALIZER AVANZADO (estilo imagen referencia) ========== */
 .visualizer {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 2.5px;
-  height: 52px;
-  margin: 4px auto 0;
-  max-width: 300px;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  gap: 3px;
+  height: 72px;
+  margin: 8px auto 4px;
+  max-width: 340px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .visualizer .bar {
-  width: 4px;
-  height: 6px;
-  background: linear-gradient(180deg, #00f0ff 0%, #0088ff 70%, #0055cc 100%);
-  border-radius: 2px;
-  transition: height 0.07s ease;
-  box-shadow: 0 0 6px rgba(0,220,255,0.45);
+  width: 5px;
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #ec4899 0%, #a78bfa 45%, #7c3aed 100%);
+  transform-origin: bottom center;
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
+  transition: height 0.07s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  will-change: height, transform;
 }
 
+/* Modo simulado (sin Web Audio): animación CSS avanzada */
+.visualizer.playing:not(.real) .bar {
+  animation: waveDance 0.9s ease-in-out infinite alternate;
+  height: 100% !important; /* deja que scaleY controle */
+  transform: scaleY(0.3);
+}
+
+/* Stagger natural para efecto de onda */
+.visualizer.playing:not(.real) .bar:nth-child(1)  { animation-duration: 0.75s; animation-delay: -0.05s; }
+.visualizer.playing:not(.real) .bar:nth-child(2)  { animation-duration: 1.05s; animation-delay: -0.22s; }
+.visualizer.playing:not(.real) .bar:nth-child(3)  { animation-duration: 0.85s; animation-delay: -0.40s; }
+.visualizer.playing:not(.real) .bar:nth-child(4)  { animation-duration: 1.15s; animation-delay: -0.12s; }
+.visualizer.playing:not(.real) .bar:nth-child(5)  { animation-duration: 0.70s; animation-delay: -0.33s; }
+.visualizer.playing:not(.real) .bar:nth-child(6)  { animation-duration: 0.95s; animation-delay: -0.18s; }
+.visualizer.playing:not(.real) .bar:nth-child(7)  { animation-duration: 1.10s; animation-delay: -0.48s; }
+.visualizer.playing:not(.real) .bar:nth-child(8)  { animation-duration: 0.80s; animation-delay: -0.08s; }
+.visualizer.playing:not(.real) .bar:nth-child(9)  { animation-duration: 1.00s; animation-delay: -0.27s; }
+.visualizer.playing:not(.real) .bar:nth-child(10) { animation-duration: 0.90s; animation-delay: -0.38s; }
+.visualizer.playing:not(.real) .bar:nth-child(11) { animation-duration: 1.20s; animation-delay: -0.15s; }
+.visualizer.playing:not(.real) .bar:nth-child(12) { animation-duration: 0.78s; animation-delay: -0.42s; }
+.visualizer.playing:not(.real) .bar:nth-child(13) { animation-duration: 1.08s; animation-delay: -0.06s; }
+.visualizer.playing:not(.real) .bar:nth-child(14) { animation-duration: 0.88s; animation-delay: -0.30s; }
+.visualizer.playing:not(.real) .bar:nth-child(15) { animation-duration: 0.98s; animation-delay: -0.20s; }
+.visualizer.playing:not(.real) .bar:nth-child(16) { animation-duration: 1.12s; animation-delay: -0.45s; }
+.visualizer.playing:not(.real) .bar:nth-child(17) { animation-duration: 0.82s; animation-delay: -0.10s; }
+.visualizer.playing:not(.real) .bar:nth-child(18) { animation-duration: 1.02s; animation-delay: -0.35s; }
+.visualizer.playing:not(.real) .bar:nth-child(19) { animation-duration: 0.92s; animation-delay: -0.25s; }
+.visualizer.playing:not(.real) .bar:nth-child(20) { animation-duration: 1.18s; animation-delay: -0.02s; }
+.visualizer.playing:not(.real) .bar:nth-child(21) { animation-duration: 0.76s; animation-delay: -0.28s; }
+.visualizer.playing:not(.real) .bar:nth-child(22) { animation-duration: 1.06s; animation-delay: -0.16s; }
+.visualizer.playing:not(.real) .bar:nth-child(23) { animation-duration: 0.86s; animation-delay: -0.50s; }
+.visualizer.playing:not(.real) .bar:nth-child(24) { animation-duration: 0.96s; animation-delay: -0.09s; }
+
+@keyframes waveDance {
+  0%   { transform: scaleY(0.20); opacity: 0.75; }
+  25%  { transform: scaleY(0.90); opacity: 1; }
+  50%  { transform: scaleY(0.40); opacity: 0.9; }
+  75%  { transform: scaleY(1.00); opacity: 1; }
+  100% { transform: scaleY(0.30); opacity: 0.8; }
+}
+
+/* Glow extra cuando está sonando */
 .visualizer.playing .bar {
-  animation: barDance 0.55s ease-in-out infinite alternate;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.55),
+              0 0 18px rgba(236, 72, 153, 0.28);
 }
 
-.visualizer .bar:nth-child(odd)  { animation-delay: 0.04s; }
-.visualizer .bar:nth-child(even) { animation-delay: 0.12s; }
-.visualizer .bar:nth-child(3n)  { animation-delay: 0.07s; }
-.visualizer .bar:nth-child(4n)  { animation-delay: 0.18s; }
-.visualizer .bar:nth-child(5n)  { animation-delay: 0.09s; }
-.visualizer .bar:nth-child(7n)  { animation-delay: 0.15s; }
+/* Modo real (Web Audio): el JS controla height, solo mejoramos colores y glow */
+.visualizer.real .bar {
+  background: linear-gradient(180deg, #ec4899 0%, #a78bfa 40%, #6366f1 100%);
+}
 
-@keyframes barDance {
-  0%   { height: 5px; opacity: 0.7; }
-  100% { height: 46px; opacity: 1; }
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .visualizer.playing:not(.real) .bar {
+    animation: none !important;
+    transform: scaleY(0.5) !important;
+  }
 }
 
 /* ========== CONTROLS ========== */
@@ -2989,186 +3037,148 @@ button.mix-val { cursor: pointer; }
   .eq-btn .eq-label { font-size: .59rem !important; }
 }
 
-/* ==========================================================
-   RADIO PORTÁTIL REAL — piel móvil basada en la fotografía
-   Mantiene los IDs y eventos del reproductor original.
-   ========================================================== */
+
+/* ===== Frase luminosa al cambiar de emisora =====
+   Vive dentro de la franja de la mascota (misma altura, mismos bordes): no agrega espacio ni mueve controles.
+   Entra con una animación suave y queda fija hasta que se cambia de emisora. */
+.station-quote { display: none; }
 @media (max-width: 899px) {
-  html, body { background:#07172e !important; }
-  body { align-items:stretch !important; }
-  .app {
-    width:100% !important; max-width:520px !important; height:100dvh !important;
-    max-height:100dvh !important; margin:0 auto !important; overflow:hidden !important;
-    border:3px solid #777 !important; border-radius:28px !important;
-    background:
-      radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.08), transparent 52%),
-      repeating-radial-gradient(circle at 50% 58%, #6b6b6b 0 1px, #171717 1.5px 4px, #080808 4.5px 6px),
-      linear-gradient(135deg,#777,#171717 18%,#050505 70%,#555) !important;
-    box-shadow:inset 0 0 0 2px #111, inset 0 0 22px #000, 0 14px 42px #000b !important;
-    padding: max(7px,env(safe-area-inset-top)) 7px max(4px,env(safe-area-inset-bottom)) !important;
-    display:flex !important; flex-direction:column !important; gap:0 !important;
+  .station-quote {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-radius: inherit;
+    background: linear-gradient(100deg, rgba(3, 21, 45, .96), rgba(6, 29, 56, .97) 50%, rgba(3, 21, 45, .96));
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
   }
-  .radio-header, .radio-dance-banner { display:none !important; }
+  .station-quote.show { animation: quoteIn .6s ease-out both; }
+  .quote-emoji {
+    flex: 0 0 auto;
+    font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(0, 210, 255, .7));
+  }
+  .station-quote.show .quote-emoji { animation: quoteWord .6s ease-out both, quoteEmoji 2.4s ease-in-out .6s infinite; }
+  .quote-text {
+    min-width: 0;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(.74rem, 3.5vw, .9rem);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: .15px;
+    color: #effcff;
+    text-wrap: balance;
+  }
+  .qw {
+    display: inline-block;
+    opacity: 0;
+    text-shadow:
+      0 0 5px rgba(150, 240, 255, .95),
+      0 0 12px rgba(0, 200, 255, .8),
+      0 0 24px rgba(0, 150, 255, .55);
+  }
+  .station-quote.show .qw {
+    animation: quoteWord .7s ease-out forwards, quoteGlow 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes quoteIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes quoteWord {
+    0%   { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  }
+  @keyframes quoteGlow {
+    from { text-shadow: 0 0 4px rgba(150, 240, 255, .8), 0 0 9px rgba(0, 200, 255, .6), 0 0 18px rgba(0, 150, 255, .35); }
+    to   { text-shadow: 0 0 6px rgba(190, 248, 255, 1),  0 0 15px rgba(0, 210, 255, .95), 0 0 30px rgba(0, 160, 255, .7); }
+  }
+  @keyframes quoteEmoji {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.14); }
+  }
+}
+.radio-dance-banner.has-quote .radio-big-smile,
+.radio-dance-banner.has-quote .radio-dance-emoji { animation-play-state: paused !important; }
+@media (max-width: 380px) {
+  .quote-emoji { font-size: 19px; }
+  .station-quote { gap: 6px; padding: 0 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-quote.show .qw { animation: none !important; opacity: 1; transform: none; filter: none; }
+  .station-quote.show .quote-emoji { animation: none !important; }
+}
 
-  /* Dial superior: ventana de vidrio, escala y aguja roja */
-  .dial-section { order:1 !important; flex:0 0 auto !important; padding:10px 7px 7px !important; }
-  .dial-frame {
-    padding:7px !important; border:2px solid #aaa !important; border-radius:13px !important;
-    background:linear-gradient(145deg,#d4d4d4 0%,#555 12%,#111 30%,#080808 70%,#777 100%) !important;
-    box-shadow:inset 0 1px 5px #fff8, inset 0 -4px 8px #000, 0 2px 5px #000 !important;
-  }
-  .dial-glass {
-    display:flex !important; flex-direction:column !important; gap:0 !important;
-    padding:4px 7px !important; border:1px solid #ddd !important; border-radius:7px !important;
-    background:linear-gradient(180deg,#101010,#292929 52%,#090909) !important;
-    box-shadow:inset 0 0 8px #000,0 0 3px #fff5 !important;
-  }
-  .dial-band { min-height:27px !important; margin:0 !important; padding:2px 0 !important; border-bottom:1px dotted #aaa8 !important; }
-  .dial-band:last-child { border:0 !important; }
-  .dial-tag { width:35px !important; color:#f5f5f5 !important; font-size:12px !important; font-weight:900 !important; }
-  .dial-tag small { display:none !important; }
-  .dial-scale { height:24px !important; margin:0 !important; padding:0 3px !important; border:0 !important; background:transparent !important; }
-  .dial-scale::before { height:4px !important; bottom:2px !important; background:repeating-linear-gradient(90deg,#eee 0 1px,transparent 1px 5px) !important; opacity:.75 !important; }
-  .dial-scale .tick { color:#f7f7f7 !important; font-size:clamp(9px,2.8vw,13px) !important; font-weight:800 !important; text-shadow:0 1px 2px #000 !important; }
-  .dial-scale .needle { bottom:-1px !important; width:4px !important; height:19px !important; background:#ff2020 !important; box-shadow:0 0 7px #f00 !important; }
-  .dial-scale .needle::after { width:7px !important; height:7px !important; background:#ff2929 !important; }
-  .sw-scale { display:flex !important; justify-content:space-around !important; }
-  .sw-scale .tick { display:block !important; }
 
-  /* Selector de bandas y botonera mecánica */
-  .band-selector {
-    order:2 !important; flex:0 0 43px !important; display:flex !important; align-items:center !important;
-    justify-content:space-around !important; position:relative !important; margin:0 7px 7px !important;
-    padding:3px 9px 9px !important; color:#f5f5f5 !important; font-weight:900 !important;
-    font-size:clamp(11px,3.5vw,16px) !important; letter-spacing:.4px !important;
-    border:1px solid #555 !important; border-radius:8px !important;
-    background:linear-gradient(180deg,#333,#090909 42%,#171717) !important;
-    text-shadow:0 1px 2px #000 !important; box-shadow:inset 0 1px 2px #fff4,0 2px 4px #000 !important;
-  }
-  .band-selector .band-active { color:#fff !important; text-shadow:0 0 7px #fff !important; }
-  .band-track { position:absolute !important; bottom:5px !important; left:12% !important; right:12% !important; height:2px !important; background:#bbb !important; display:flex !important; justify-content:space-between !important; }
-  .band-track b { width:7px !important; height:7px !important; margin-top:-3px !important; border-radius:50% !important; background:#ddd !important; box-shadow:0 0 2px #fff !important; }
-
-  .controls-section {
-    order:3 !important; flex:0 0 66px !important; min-height:66px !important;
-    display:flex !important; align-items:center !important; justify-content:center !important;
-    gap:clamp(8px,4vw,22px) !important; margin:0 7px 8px !important; padding:5px 10px !important;
-    border:1px solid #555 !important; border-radius:8px !important;
-    background:linear-gradient(180deg,#333 0%,#111 38%,#050505 100%) !important;
-    box-shadow:inset 0 1px 2px #fff5,0 3px 5px #000 !important;
-  }
-  .controls-section .fav-btn { position:absolute !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important; }
-  .controls-section .transport { display:contents !important; }
-  .controls-section .ctrl-btn {
-    width:clamp(43px,12vw,58px) !important; height:clamp(43px,12vw,58px) !important;
-    min-width:43px !important; padding:0 !important; flex:0 0 auto !important;
-    display:grid !important; place-items:center !important; border-radius:50% !important;
-    border:2px solid #aaa !important; color:#f7f7f7 !important;
-    background:radial-gradient(circle at 34% 25%,#fff 0%,#ddd 12%,#888 35%,#333 63%,#111 78%,#777 100%) !important;
-    box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 5px #000,0 2px 5px #000 !important;
-  }
-  .controls-section .ctrl-btn svg { width:23px !important; height:23px !important; filter:drop-shadow(0 1px 1px #000) !important; }
-  .controls-section .eq-btn { order:0 !important; }
-  .controls-section .prev-btn { order:1 !important; }
-  .controls-section .next-btn { order:2 !important; }
-  .controls-section .play-btn { order:3 !important; background:radial-gradient(circle at 34% 25%,#fff,#ddd 13%,#888 40%,#222 75%) !important; }
-  .eq-btn .eq-icon { display:block !important; font-size:17px !important; color:#111 !important; }
-  .eq-btn .eq-label { display:none !important; }
-
-  /* Display de emisora como ventana independiente sobre la rejilla */
-  .now-playing-section {
-    order:4 !important; flex:0 0 auto !important; position:relative !important;
-    padding:7px 8px !important; margin:0 7px 7px !important; text-align:left !important;
-    border:3px solid #777 !important; border-radius:15px !important;
-    background:linear-gradient(110deg,#050a10,#101820 48%,#03070c) !important;
-    box-shadow:inset 0 0 0 2px #111,inset 0 0 12px #000,0 0 7px #000 !important;
-  }
+/* ===== Barritas del visor de la emisora =====
+   Van dentro del cuadro azul, a la derecha del nombre y la frecuencia. Suben y bajan con la música.
+   El cuadro conserva su alto; el nombre solo cede el lugar que ocupan las barritas. */
+.visor-bars { display: none; }
+@media (max-width: 899px) {
   .station-info {
-    display:grid !important; grid-template-columns:54px minmax(0,1fr) !important;
-    grid-template-areas:"radio name" "radio frequency" !important; align-items:center !important;
-    gap:2px 9px !important; min-height:57px !important; margin:0 !important; padding:0 5px !important;
-    border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important;
+    grid-template-columns: 52px minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "radio name bars"
+      "radio frequency bars" !important;
   }
-  .station-info::before {
-    content:"📻" !important; grid-area:radio !important; display:grid !important; place-items:center !important;
-    width:50px !important; height:50px !important; border:2px solid #bbb !important; border-radius:8px !important;
-    background:linear-gradient(145deg,#eee,#555) !important; font-size:31px !important;
-    box-shadow:0 0 8px #09f8,inset 0 0 6px #000 !important;
+  .visor-bars {
+    grid-area: bars;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    width: 41px;
+    height: 36px;
+    align-self: center;
+    justify-self: end;
   }
-  .station-name { grid-area:name !important; color:#fff !important; font-size:clamp(15px,4.6vw,22px) !important; font-weight:900 !important; line-height:1.15 !important; text-align:left !important; text-shadow:0 1px 3px #000 !important; }
-  .station-freq { grid-area:frequency !important; color:#eee !important; font-size:clamp(12px,3.6vw,16px) !important; text-align:left !important; line-height:1.1 !important; }
-  .visualizer {
-    position:absolute !important; right:12px !important; bottom:11px !important; width:82px !important;
-    height:42px !important; margin:0 !important; gap:2px !important; align-items:flex-end !important;
+  .visor-bars i {
+    display: block;
+    width: 5px;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #62e8ff 0%, #1fd0ff 55%, #16a9f2 100%);
+    box-shadow: 0 0 7px rgba(25, 210, 255, .5);
+    opacity: .55;
+    transition: height .09s linear, opacity .3s ease;
   }
-  .visualizer .bar { width:5px !important; background:linear-gradient(180deg,#20eaff,#0077ff) !important; box-shadow:0 0 5px #00bfff !important; }
-
-  /* Indicadores y búsqueda compactos; emisoras dentro del cuerpo-parlante */
-  .status-bar { order:5 !important; flex:0 0 22px !important; display:flex !important; padding:1px 12px !important; font-size:10px !important; color:#ddd !important; background:#111 !important; border-top:1px solid #555 !important; }
-  .search-filters { order:6 !important; flex:0 0 auto !important; display:flex !important; gap:5px !important; padding:5px 7px !important; background:#111 !important; }
-  .search-wrap { flex:1 1 auto !important; min-width:0 !important; }
-  .station-search { min-height:29px !important; padding:4px 8px !important; font-size:12px !important; background:#252525 !important; border:1px solid #777 !important; border-radius:5px !important; color:#fff !important; }
-  .filter-btns { gap:3px !important; }
-  .filter-btn { padding:4px 6px !important; font-size:10px !important; border-radius:4px !important; }
-  .station-list {
-    order:7 !important; flex:1 1 0 !important; min-height:60px !important; overflow-y:auto !important;
-    padding:5px 8px 72px !important; margin:0 7px !important;
-    border:2px solid #555 !important; border-radius:8px !important;
-    background:
-      radial-gradient(ellipse at 50% 50%,#1118,transparent 65%),
-      repeating-radial-gradient(circle at 50% 50%,#777 0 1px,#252525 1.5px 3px,#090909 3.5px 5px) !important;
-    box-shadow:inset 0 0 14px #000 !important;
+  /* En reposo: alturas distintas, apagadas */
+  .visor-bars i:nth-child(1) { height: 12px; }
+  .visor-bars i:nth-child(2) { height: 20px; }
+  .visor-bars i:nth-child(3) { height: 30px; }
+  .visor-bars i:nth-child(4) { height: 22px; }
+  .visor-bars i:nth-child(5) { height: 14px; }
+  /* Sonando */
+  .visor-bars.playing i { opacity: 1; animation: visorDance .6s ease-in-out infinite alternate; }
+  .visor-bars.playing.real i { animation: none; }   /* con audio real, las mueve el JS */
+  .visor-bars.playing i:nth-child(1) { animation-duration: .52s; animation-delay: -.10s; }
+  .visor-bars.playing i:nth-child(2) { animation-duration: .68s; animation-delay: -.35s; }
+  .visor-bars.playing i:nth-child(3) { animation-duration: .46s; animation-delay: -.22s; }
+  .visor-bars.playing i:nth-child(4) { animation-duration: .74s; animation-delay: -.50s; }
+  .visor-bars.playing i:nth-child(5) { animation-duration: .58s; animation-delay: -.05s; }
+  @keyframes visorDance {
+    0%   { height: 8px; }
+    100% { height: 34px; }
   }
-  .station-item {
-    min-height:48px !important; margin:0 0 3px !important; padding:4px 7px !important;
-    gap:8px !important; border:1px solid #555 !important; border-radius:5px !important;
-    background:linear-gradient(90deg,#080b10ee,#1b1b1bee) !important;
-  }
-  .station-item.active { background:linear-gradient(90deg,#0646a9,#08285a) !important; border-color:#25bfff !important; box-shadow:0 0 8px #008cff88 !important; }
-  .station-logo { width:35px !important; height:35px !important; border-radius:5px !important; }
-  .station-meta .s-name { font-size:13px !important; }
-  .station-meta .s-loc { font-size:10px !important; }
-  .station-freq-right { font-size:11px !important; }
-  .station-play { width:29px !important; height:29px !important; }
-
-  .bottom-nav {
-    order:8 !important; position:relative !important; flex:0 0 calc(60px + var(--safe-bottom)) !important;
-    height:calc(60px + var(--safe-bottom)) !important; min-height:60px !important;
-    margin:7px 0 0 !important; border:2px solid #666 !important; border-radius:10px !important;
-    background:linear-gradient(180deg,#292929,#080808 55%,#222) !important;
-    box-shadow:inset 0 1px 2px #fff5,0 -2px 5px #000 !important; backdrop-filter:none !important;
-  }
-  .bottom-nav::before { display:none !important; }
-  .nav-btn { gap:2px !important; padding:4px 1px !important; color:#ddd !important; border-right:1px solid #555 !important; }
-  .nav-btn:last-child { border:0 !important; }
-  .nav-btn .nav-icon { font-size:21px !important; color:#eee !important; }
-  .nav-label { font-size:clamp(9px,2.6vw,12px) !important; color:#eee !important; }
-  .nav-btn.active { color:#18dfff !important; background:linear-gradient(180deg,#0050a955,transparent) !important; box-shadow:inset 0 -3px #08cfff,0 0 8px #008cff55 !important; }
-  .nav-btn.active .nav-icon,.nav-btn.active .nav-label { color:#16dfff !important; text-shadow:0 0 8px #008cff !important; }
 }
-@media (max-width:380px) {
-  .app { border-radius:19px !important; padding-left:4px !important; padding-right:4px !important; }
-  .dial-section { padding-left:3px !important; padding-right:3px !important; }
-  .controls-section { gap:7px !important; margin-left:4px !important; margin-right:4px !important; }
-  .controls-section .ctrl-btn { width:42px !important; height:42px !important; min-width:42px !important; }
-  .station-info { grid-template-columns:45px minmax(0,1fr) !important; }
-  .station-info::before { width:43px !important; height:43px !important; font-size:27px !important; }
-  .visualizer { width:61px !important; right:8px !important; }
-  .station-name { max-width:calc(100% - 48px) !important; }
-}
-@media (max-width:899px) {
-  .controls-section .eq-btn .eq-icon { font-size:0 !important; }
-  .controls-section .eq-btn .eq-icon::after { content:"M"; font-size:18px !important; font-weight:900 !important; color:#171717 !important; }
-}
-@media (max-width:899px) {
-  .now-playing-section .fav-btn {
-    position:absolute !important; z-index:3 !important; top:5px !important; right:7px !important;
-    width:30px !important; height:30px !important; padding:0 !important; display:grid !important;
-    place-items:center !important; border:1px solid #888 !important; border-radius:50% !important;
-    background:linear-gradient(145deg,#555,#111) !important; box-shadow:inset 0 1px 2px #fff6,0 1px 3px #000 !important;
+@media (max-width: 380px) {
+  .station-info {
+    grid-template-columns: 45px minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "radio name bars"
+      "radio frequency bars" !important;
   }
-  .now-playing-section .fav-btn .star-icon { font-size:18px !important; color:#ddd !important; }
-  .now-playing-section .fav-btn[aria-pressed="true"] .star-icon { color:#ffd700 !important; }
-  .now-playing-section .fav-btn .fav-label { display:none !important; }
-  .now-playing-section .station-name { padding-right:30px !important; }
+  .visor-bars { width: 32px; gap: 3px; height: 32px; }
+  .visor-bars i { width: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visor-bars.playing i { animation: none !important; height: 20px !important; }
 }
