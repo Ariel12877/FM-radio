@@ -3182,3 +3182,656 @@ button.mix-val { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .visor-bars.playing i { animation: none !important; height: 20px !important; }
 }
+
+/* ============================================================
+   REDISEÑO MODERNO - Estilo imagen referencia (La Oveja Negra)
+   ============================================================ */
+
+/* Contenedor principal del player */
+.now-playing-section.modern-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 16px 6px;
+  background: linear-gradient(180deg, rgba(20,10,40,0.6) 0%, transparent 100%);
+  border-radius: 16px;
+  margin: 0 8px;
+  position: relative;
+}
+
+.player-header-row {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.modern-player .station-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e9d5ff;
+  margin: 0 0 2px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 18px rgba(167,139,250,0.45);
+}
+
+.modern-player .station-freq {
+  font-size: 0.85rem;
+  color: #a78bfa;
+  opacity: 0.9;
+}
+
+/* Visualizer grande + badge central */
+.visualizer-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 10px;
+}
+
+.modern-player .visualizer {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  gap: 3.5px;
+  mask-image: none;
+  -webkit-mask-image: none;
+  z-index: 1;
+}
+
+.modern-player .visualizer .bar {
+  width: 6px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f472b6 0%, #a78bfa 40%, #6366f1 100%);
+  box-shadow: 0 0 12px rgba(167,139,250,0.5);
+}
+
+/* Badge central "Reproduciendo" */
+.playing-badge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35),
+              0 0 0 1px rgba(167,139,250,0.2);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.playing-badge .playing-icon {
+  color: #7c3aed;
+  margin-bottom: 4px;
+}
+
+.playing-badge .playing-text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6d28d9;
+  letter-spacing: 0.2px;
+}
+
+/* Cuando está sonando el badge se siente más vivo */
+.app.playing .playing-badge,
+.visualizer.playing ~ .playing-badge,
+.now-playing-section:has(.visualizer.playing) .playing-badge {
+  box-shadow: 0 8px 32px rgba(124,58,237,0.35),
+              0 0 0 1px rgba(167,139,250,0.35);
+  transform: scale(1.03);
+}
+
+/* Meta + estado */
+.player-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+
+.player-meta .visor-bars {
+  display: flex;
+  gap: 3px;
+  height: 22px;
+  align-items: flex-end;
+}
+
+.player-meta .visor-bars i {
+  width: 3.5px;
+  background: #a78bfa;
+  border-radius: 2px;
+  height: 10px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #c4b5fd;
+}
+
+.status-label {
+  opacity: 0.75;
+}
+
+/* Toggle "En línea" */
+.online-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.online-text {
+  font-weight: 500;
+  color: #e9d5ff;
+}
+
+.online-toggle input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 34px;
+  height: 18px;
+  background: #4c1d95;
+  border-radius: 99px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: #a78bfa;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.online-toggle input:checked + .toggle-slider {
+  background: #7c3aed;
+}
+
+.online-toggle input:checked + .toggle-slider::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+/* Controles modernos */
+.controls-section.modern-controls {
+  padding: 8px 20px 10px;
+  justify-content: center;
+  gap: 18px;
+}
+
+.modern-controls .transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modern-controls .ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  color: #e9d5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.modern-controls .ctrl-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.modern-controls .play-btn {
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(124,58,237,0.45);
+}
+
+.modern-controls .play-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.modern-controls .play-btn.playing {
+  background: linear-gradient(135deg, #c084fc, #9333ea);
+}
+
+.modern-controls .fav-btn .star-icon,
+.modern-controls .eq-btn .eq-icon {
+  font-size: 1.15rem;
+}
+
+/* Barra de redes sociales */
+.social-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 16px 10px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6d28d9;
+  text-decoration: none;
+  background: rgba(124,58,237,0.08);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.social-btn:hover,
+.social-btn:active {
+  background: rgba(124,58,237,0.18);
+  transform: scale(1.08);
+}
+
+.social-btn.social-more {
+  font-size: 1rem;
+}
+
+/* Reducir un poco el dial y la mascota para dar más espacio al player */
+@media (max-width: 899px) {
+  .radio-dance-banner {
+    padding: 4px 0 2px !important;
+    min-height: 36px !important;
+  }
+  .radio-dance-emoji {
+    font-size: 1.1rem !important;
+  }
+  .radio-big-smile {
+    font-size: 1.4rem !important;
+  }
+  .dial-section {
+    margin: 2px 0 4px !important;
+    transform: scale(0.92);
+    transform-origin: top center;
+  }
+}
+
+/* Ajuste del visualizer en modo real (Web Audio) */
+.modern-player .visualizer.real .bar {
+  background: linear-gradient(180deg, #f472b6 0%, #a78bfa 35%, #4f46e5 100%);
+}
+
+/* Estado del badge según reproducción */
+.playing-badge:not(.active) {
+  opacity: 0.85;
+  transform: scale(0.96);
+}
+.playing-badge:not(.active) .playing-text {
+  color: #7c3aed;
+}
+.playing-badge.active {
+  box-shadow: 0 8px 32px rgba(124,58,237,0.4),
+              0 0 0 1px rgba(167,139,250,0.4);
+}
+
+/* ============================================================
+   PLAYER ESTILO EXACTO DE LA IMAGEN (La Oveja Negra FM)
+   ============================================================ */
+
+.now-playing-section.modern-player {
+  background: #0b0614;
+  border-radius: 0;
+  margin: 0;
+  padding: 12px 16px 8px;
+  min-height: 340px;
+}
+
+/* Header del player */
+.player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.player-top .station-name {
+  flex: 1;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-menu,
+.player-share {
+  background: none;
+  border: none;
+  color: #a78bfa;
+  font-size: 1.3rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.player-menu:active,
+.player-share:active {
+  background: rgba(167,139,250,0.15);
+}
+
+/* Visualizer + logo square */
+.visualizer-wrap {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 10px;
+  overflow: hidden;
+}
+
+.modern-player .visualizer {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  gap: 3px;
+  z-index: 1;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.modern-player .visualizer .bar {
+  width: 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f472b6 0%, #a78bfa 40%, #6366f1 70%, #312e81 100%);
+  box-shadow: 0 0 14px rgba(167,139,250,0.45);
+}
+
+/* Cuadrado grande del logo */
+.station-logo-square {
+  position: relative;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  background: #fff;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 36px rgba(0,0,0,0.45),
+              0 0 0 1px rgba(167,139,250,0.2);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.station-logo-square.active {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(124,58,237,0.4),
+              0 0 0 1px rgba(167,139,250,0.35);
+}
+
+.logo-inner {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logo-fallback {
+  color: #7c3aed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-fallback svg {
+  width: 40px;
+  height: 40px;
+}
+
+.station-logo-square .playing-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6d28d9;
+  letter-spacing: 0.2px;
+}
+
+/* Meta row */
+.player-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 6px;
+  margin-bottom: 10px;
+}
+
+.play-time {
+  font-size: 0.9rem;
+  color: #c4b5fd;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #a78bfa;
+}
+
+.status-label {
+  opacity: 0.8;
+}
+
+/* Transport */
+.modern-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 6px 0 12px;
+}
+
+.modern-transport .ctrl-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  color: #e9d5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+}
+
+.modern-transport .ctrl-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modern-transport .play-btn {
+  width: 68px;
+  height: 68px;
+  background: #fff;
+  color: #4c1d95;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.3);
+}
+
+.modern-transport .play-btn.playing {
+  background: #fff;
+  color: #6d28d9;
+}
+
+.modern-transport .play-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Volumen */
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 6px;
+  padding: 0 8px;
+}
+
+.volume-row .vol-ico {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.volume-row input[type="range"] {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(167,139,250,0.3);
+  border-radius: 99px;
+  outline: none;
+}
+
+.volume-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #a78bfa;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(167,139,250,0.5);
+}
+
+/* Social bar inferior */
+.social-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 20px 10px;
+  padding: 10px 18px;
+  background: #f5f3ff;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6d28d9;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.social-btn:hover,
+.social-btn:active {
+  background: rgba(109,40,217,0.12);
+  transform: scale(1.08);
+}
+
+.social-btn svg {
+  display: block;
+}
+
+/* Acciones secundarias (Fav + Freq + EQ) */
+.secondary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 8px;
+  gap: 8px;
+}
+
+.secondary-actions .ctrl-btn {
+  background: rgba(255,255,255,0.06);
+  color: #c4b5fd;
+  border: none;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.secondary-actions .station-freq {
+  font-size: 0.85rem;
+  color: #a78bfa;
+  text-align: center;
+}
+
+/* Ocultar elementos viejos que ya no usamos en este layout */
+.modern-player .player-header-row,
+.controls-section.modern-controls {
+  display: none !important;
+}
+
+/* Reducir dial y mascota */
+@media (max-width: 899px) {
+  .radio-dance-banner {
+    display: none !important; /* más espacio para el player */
+  }
+  .dial-section {
+    margin: 2px 0 0 !important;
+    transform: scale(0.88);
+    transform-origin: top center;
+  }
+}

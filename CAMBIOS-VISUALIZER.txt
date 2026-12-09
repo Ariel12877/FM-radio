@@ -1,27 +1,26 @@
-CAMBIOS REALIZADOS - Visualizer avanzado
-========================================
+CAMBIOS REALIZADOS - Interfaz móvil rediseñada
+==============================================
 
 Fecha: 2026-12-09
 
 Archivos modificados:
-- styles.css  → Nuevo visualizer con animaciones CSS avanzadas
-- app.js      → Limpieza de estilos al detener el visualizer
+- index.html   → Nueva estructura del player (estilo moderno)
+- styles.css   → Estilos del visualizer + player moderno + barra social
+- app.js       → Estado "Reproduciendo / Pausado" en el badge central
 
-Qué se mejoró:
-1. Colores del visualizer: degradado rosa → púrpura → violeta (estilo de la imagen de referencia)
-2. Animación CSS avanzada (keyframes con varios picos) usando transform: scaleY
-   - Más fluida y con mejor rendimiento (GPU)
-   - Stagger individual por barra para efecto de onda natural
-3. Glow sutil (box-shadow) cuando está reproduciendo
-4. Compatibilidad dual:
-   - Modo simulado (.playing:not(.real)) → animación CSS pura
-   - Modo real (.real + Web Audio) → el JS sigue controlando la altura
-5. Respeta prefers-reduced-motion
-6. Altura del visualizer aumentada (72px) para más presencia
+Qué cambió visualmente:
+1. Zona "Now Playing" rediseñada al estilo de la imagen de referencia
+   - Nombre de emisora centrado
+   - Visualizer grande con degradado rosa → púrpura → índigo
+   - Badge blanco central con icono + texto "Reproduciendo…"
+2. Controles más limpios y modernos
+   - Botón de Play más grande y con gradiente púrpura
+   - Botones redondos
+3. Barra de redes sociales inferior (estilo imagen)
+4. Toggle visual "En línea"
+5. Dial y mascota reducidos un poco para dar más protagonismo al player
+6. Animaciones CSS avanzadas en el visualizer (scaleY + stagger + glow)
 
 Notas:
-- No se tocó la estructura HTML ni la lista de emisoras.
-- El dial dorado y el resto de la interfaz se mantienen igual.
-- Si quieres el rediseño completo al estilo "La Oveja Negra FM" 
-  (pantalla full player + barra de redes sociales), dímelo y lo hacemos 
-  en una siguiente iteración.
+- Se mantiene toda la funcionalidad original (lista, favoritos, ecualizador, dial, etc.)
+- Los IDs importantes se conservaron para no romper el JavaScript

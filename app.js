@@ -324,6 +324,19 @@ volMute.addEventListener("click", () => setVolume(mixVol >= 1 ? 0 : volBeforeMut
 balSlider.addEventListener("input", () => setBalance(balSlider.value));
 balVal.addEventListener("click", () => setBalance(0));
 
+// Volumen principal del player moderno
+const volSliderMain = document.getElementById("volSliderMain");
+if (volSliderMain) {
+  volSliderMain.value = mixVol;
+  volSliderMain.addEventListener("input", () => setVolume(volSliderMain.value));
+}
+// Mantener sincronizado el slider principal cuando se cambia el volumen
+const _paintMixOrig = paintMix;
+paintMix = function() {
+  _paintMixOrig();
+  if (volSliderMain) volSliderMain.value = mixVol;
+};
+
 function setEqPreset(name) {
   const vals = EQ_PRESETS[name] || EQ_PRESETS.flat;
   eqPreset = EQ_PRESETS[name] ? name : "flat";
@@ -494,6 +507,13 @@ let starting = false;
 function setPlayingUI(playing) {
   isPlaying = playing;
   btnPlay.classList.toggle("playing", playing);
+  document.getElementById("app")?.classList.toggle("is-playing", playing);
+  const badge = document.getElementById("playingBadge");
+  if (badge) {
+    badge.classList.toggle("active", playing);
+    const txt = document.getElementById("playingText") || badge.querySelector(".playing-text");
+    if (txt) txt.textContent = playing ? "Reproduciendo…" : "Pausado";
+  }
   if (playing) {
     connText.textContent = "Conectado";
     bitrateEl.textContent = "• 128 kbps";
@@ -508,16 +528,36 @@ function setPlayingUI(playing) {
   highlightActive();
 }
 
+function updateStationLogo(st) {
+  const img = document.getElementById("stationLogoImg");
+  const fallback = document.getElementById("logoFallback");
+  if (!img || !fallback) return;
+  const logo = getStationLogo(st);
+  if (logo && logo.src) {
+    img.src = logo.src;
+    img.alt = "Logo de " + (st.name || "");
+    img.hidden = false;
+    fallback.style.display = "none";
+    img.onerror = () => { img.hidden = true; fallback.style.display = "flex"; };
+  } else {
+    img.hidden = true;
+    fallback.style.display = "flex";
+  }
+}
+
 function startLiveTimer() {
   stopLiveTimer();
   liveSeconds = 0;
   liveTimerEl.textContent = "00:00:00";
+  const mini = document.getElementById("liveTimerMini");
+  if (mini) mini.textContent = "00:00";
   liveTimerInterval = setInterval(() => {
     liveSeconds++;
     const h = String(Math.floor(liveSeconds / 3600)).padStart(2, "0");
     const m = String(Math.floor((liveSeconds % 3600) / 60)).padStart(2, "0");
     const s = String(liveSeconds % 60).padStart(2, "0");
     liveTimerEl.textContent = h + ":" + m + ":" + s;
+    if (mini) mini.textContent = m + ":" + s;
   }, 1000);
 }
 
@@ -595,6 +635,7 @@ async function playStation(st) {
   if (changedStation) showStationQuote();
   stationNameEl.textContent = st.name;
   freqEl.innerHTML = dual(st.freq || "Online", freqMobileHtml(st.freq));
+  updateStationLogo(st);
   updateDial(st);
   updateFavUI();
   stopLiveTimer();
